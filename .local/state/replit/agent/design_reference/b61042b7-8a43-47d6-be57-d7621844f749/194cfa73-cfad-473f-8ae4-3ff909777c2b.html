@@ -1,0 +1,793 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Portfolio - Your Name</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'linkedin-blue': '#0077B5',
+                        'linkedin-dark': '#313335',
+                        'linkedin-light': '#F3F2EF',
+                        'success-green': '#057642',
+                        'attention-red': '#CC1016',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .skill-bar {
+            transition: width 2s ease-in-out;
+        }
+    </style>
+</head>
+
+<body class="font-inter bg-gray-50">
+    <!-- @COMPONENT: Navigation [fixed header with smooth scroll] -->
+    <nav class="fixed top-0 left-0 right-0 bg-white shadow-lg z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center py-4">
+                <div class="flex items-center space-x-4">
+                    <div class="font-bold text-xl text-linkedin-blue">Your Name</div>
+                </div>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-linkedin-dark hover:text-linkedin-blue transition-colors cursor-pointer">Home</a>
+                    <a href="#about" class="text-linkedin-dark hover:text-linkedin-blue transition-colors cursor-pointer">About</a>
+                    <a href="#experience" class="text-linkedin-dark hover:text-linkedin-blue transition-colors cursor-pointer">Experience</a>
+                    <a href="#skills" class="text-linkedin-dark hover:text-linkedin-blue transition-colors cursor-pointer">Skills</a>
+                    <a href="#education" class="text-linkedin-dark hover:text-linkedin-blue transition-colors cursor-pointer">Education</a>
+                    <a href="#portfolio" class="text-linkedin-dark hover:text-linkedin-blue transition-colors cursor-pointer">Portfolio</a>
+                    <a href="#contact" class="text-linkedin-dark hover:text-linkedin-blue transition-colors cursor-pointer">Contact</a>
+                </div>
+                <button class="md:hidden text-linkedin-dark">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+    <!-- @END_COMPONENT: Navigation -->
+
+    <!-- @COMPONENT: Hero [professional introduction with headshot] -->
+    <section id="home" class="pt-20 bg-gradient-to-br from-linkedin-blue to-blue-700 text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+            <div class="grid md:grid-cols-2 gap-12 items-center">
+                <div class="animate-fade-in">
+                    <h1 class="text-4xl md:text-5xl font-bold mb-6 leading-tight">Professional Excellence in <span class="text-blue-200">Your Field</span></h1>
+                    <p class="text-xl mb-8 text-blue-100 leading-relaxed" data-mock="true">Experienced professional with a proven track record in driving innovation and delivering exceptional results. Passionate about leveraging technology to solve complex business challenges.</p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <button class="bg-white text-linkedin-blue px-8 py-3 rounded-lg font-semibold hover:bg-blue-50 transition-colors flex items-center justify-center" data-implementation="Should trigger resume download">
+                            <i class="fas fa-download mr-2"></i>
+                            Download Resume
+                        </button>
+                        <button class="border-2 border-white text-white px-8 py-3 rounded-lg font-semibold hover:bg-white hover:text-linkedin-blue transition-colors">
+                            <i class="fas fa-envelope mr-2"></i>
+                            Get In Touch
+                        </button>
+                    </div>
+                </div>
+                <div class="animate-slide-up">
+                    <!-- Professional headshot of a confident business professional in modern office setting -->
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=500&h=500" 
+                         alt="Professional headshot" 
+                         class="rounded-full w-80 h-80 object-cover mx-auto shadow-2xl border-8 border-white/20" 
+                         data-mock-image="true" />
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Hero -->
+
+    <!-- @COMPONENT: About [professional summary section] -->
+    <section id="about" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-linkedin-dark mb-4">About Me</h2>
+                <div class="w-24 h-1 bg-linkedin-blue mx-auto"></div>
+            </div>
+            <div class="grid lg:grid-cols-3 gap-12">
+                <div class="lg:col-span-2">
+                    <div class="bg-gray-50 p-8 rounded-xl">
+                        <h3 class="text-2xl font-semibold mb-6 text-linkedin-dark">Professional Summary</h3>
+                        <p class="text-gray-700 mb-6 leading-relaxed" data-mock="true">
+                            With over X years of experience in [Your Field], I have developed a comprehensive skill set that spans strategic planning, team leadership, and innovative problem-solving. My career has been defined by a commitment to excellence and a passion for driving meaningful results.
+                        </p>
+                        <p class="text-gray-700 mb-6 leading-relaxed" data-mock="true">
+                            I specialize in [Your Specialization] and have successfully led numerous projects that have delivered significant value to organizations. My approach combines analytical thinking with creative solutions to tackle complex challenges.
+                        </p>
+                        <div class="grid sm:grid-cols-2 gap-6 mt-8">
+                            <div class="text-center p-4 bg-white rounded-lg shadow-sm">
+                                <div class="text-3xl font-bold text-linkedin-blue mb-2" data-bind="experience.years">8+</div>
+                                <div class="text-gray-600">Years Experience</div>
+                            </div>
+                            <div class="text-center p-4 bg-white rounded-lg shadow-sm">
+                                <div class="text-3xl font-bold text-linkedin-blue mb-2" data-bind="projects.completed">50+</div>
+                                <div class="text-gray-600">Projects Completed</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="space-y-6">
+                    <div class="bg-linkedin-light p-6 rounded-xl">
+                        <h4 class="font-semibold text-linkedin-dark mb-4">Core Values</h4>
+                        <ul class="space-y-3">
+                            <li class="flex items-center text-gray-700">
+                                <i class="fas fa-check-circle text-success-green mr-3"></i>
+                                Excellence in Execution
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <i class="fas fa-check-circle text-success-green mr-3"></i>
+                                Continuous Learning
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <i class="fas fa-check-circle text-success-green mr-3"></i>
+                                Team Collaboration
+                            </li>
+                            <li class="flex items-center text-gray-700">
+                                <i class="fas fa-check-circle text-success-green mr-3"></i>
+                                Innovation Focus
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border">
+                        <h4 class="font-semibold text-linkedin-dark mb-4">Quick Facts</h4>
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Location:</span>
+                                <span class="font-medium" data-bind="profile.location">City, Country</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Languages:</span>
+                                <span class="font-medium" data-bind="profile.languages">English, Spanish</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-600">Availability:</span>
+                                <span class="font-medium text-success-green">Open to Work</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: About -->
+
+    <!-- @COMPONENT: Experience [LinkedIn-style timeline] -->
+    <section id="experience" class="py-20 bg-linkedin-light">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-linkedin-dark mb-4">Professional Experience</h2>
+                <div class="w-24 h-1 bg-linkedin-blue mx-auto"></div>
+            </div>
+            
+            <!-- @MAP: experiences.map(experience => ( -->
+            <div class="relative">
+                <!-- Timeline line -->
+                <div class="absolute left-8 top-0 bottom-0 w-0.5 bg-linkedin-blue hidden md:block"></div>
+                
+                <!-- Experience Item 1 -->
+                <div class="relative flex items-start mb-12 md:ml-16">
+                    <div class="absolute -left-20 top-2 w-4 h-4 bg-linkedin-blue rounded-full border-4 border-white shadow-lg hidden md:block"></div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg w-full hover:shadow-xl transition-shadow">
+                        <div class="flex flex-col lg:flex-row lg:justify-between lg:items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-linkedin-dark mb-2" data-bind="experience.title">Senior [Your Position]</h3>
+                                <h4 class="text-lg font-semibold text-linkedin-blue mb-2" data-bind="experience.company">Company Name</h4>
+                                <p class="text-gray-600" data-bind="experience.location">Location</p>
+                            </div>
+                            <div class="bg-linkedin-light px-4 py-2 rounded-lg mt-4 lg:mt-0">
+                                <span class="text-sm font-medium text-linkedin-dark" data-bind="experience.duration">2022 - Present</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-4 leading-relaxed" data-mock="true">
+                            Led strategic initiatives that resulted in significant business growth. Managed cross-functional teams and implemented innovative solutions that improved operational efficiency by 30%.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">Leadership</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">Strategy</span>
+                            <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm font-medium">Project Management</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 2 -->
+                <div class="relative flex items-start mb-12 md:ml-16">
+                    <div class="absolute -left-20 top-2 w-4 h-4 bg-linkedin-blue rounded-full border-4 border-white shadow-lg hidden md:block"></div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg w-full hover:shadow-xl transition-shadow">
+                        <div class="flex flex-col lg:flex-row lg:justify-between lg:items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-linkedin-dark mb-2" data-bind="experience.title">[Your Previous Position]</h3>
+                                <h4 class="text-lg font-semibold text-linkedin-blue mb-2" data-bind="experience.company">Previous Company</h4>
+                                <p class="text-gray-600" data-bind="experience.location">Location</p>
+                            </div>
+                            <div class="bg-linkedin-light px-4 py-2 rounded-lg mt-4 lg:mt-0">
+                                <span class="text-sm font-medium text-linkedin-dark" data-bind="experience.duration">2019 - 2022</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-4 leading-relaxed" data-mock="true">
+                            Developed and executed comprehensive strategies that drove revenue growth. Collaborated with stakeholders to deliver high-impact solutions and mentored junior team members.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Analytics</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Team Management</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Innovation</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Experience Item 3 -->
+                <div class="relative flex items-start md:ml-16">
+                    <div class="absolute -left-20 top-2 w-4 h-4 bg-linkedin-blue rounded-full border-4 border-white shadow-lg hidden md:block"></div>
+                    <div class="bg-white p-8 rounded-xl shadow-lg w-full hover:shadow-xl transition-shadow">
+                        <div class="flex flex-col lg:flex-row lg:justify-between lg:items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold text-linkedin-dark mb-2" data-bind="experience.title">[Earlier Position]</h3>
+                                <h4 class="text-lg font-semibold text-linkedin-blue mb-2" data-bind="experience.company">Earlier Company</h4>
+                                <p class="text-gray-600" data-bind="experience.location">Location</p>
+                            </div>
+                            <div class="bg-linkedin-light px-4 py-2 rounded-lg mt-4 lg:mt-0">
+                                <span class="text-sm font-medium text-linkedin-dark" data-bind="experience.duration">2017 - 2019</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-700 mb-4 leading-relaxed" data-mock="true">
+                            Built foundational expertise in the field while contributing to key projects. Gained valuable experience in client relations and process optimization.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium">Process Improvement</span>
+                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium">Client Relations</span>
+                            <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm font-medium">Research</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- @END_MAP )) -->
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Experience -->
+
+    <!-- @COMPONENT: Skills [visual skill representation with endorsements] -->
+    <section id="skills" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-linkedin-dark mb-4">Skills & Expertise</h2>
+                <div class="w-24 h-1 bg-linkedin-blue mx-auto"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Technical Skills -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-8 text-linkedin-dark">Technical Skills</h3>
+                    <div class="space-y-6">
+                        <!-- @MAP: technicalSkills.map(skill => ( -->
+                        <div class="skill-item">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium text-gray-800" data-bind="skill.name">Project Management</span>
+                                <span class="text-sm text-gray-600" data-bind="skill.level">95%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-linkedin-blue h-3 rounded-full skill-bar" style="width: 95%"></div>
+                            </div>
+                            <div class="flex items-center mt-2 text-sm text-gray-600">
+                                <i class="fas fa-users mr-2"></i>
+                                <span data-bind="skill.endorsements">24 endorsements</span>
+                            </div>
+                        </div>
+                        
+                        <div class="skill-item">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium text-gray-800" data-bind="skill.name">Data Analysis</span>
+                                <span class="text-sm text-gray-600" data-bind="skill.level">90%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-linkedin-blue h-3 rounded-full skill-bar" style="width: 90%"></div>
+                            </div>
+                            <div class="flex items-center mt-2 text-sm text-gray-600">
+                                <i class="fas fa-users mr-2"></i>
+                                <span data-bind="skill.endorsements">18 endorsements</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium text-gray-800" data-bind="skill.name">Strategic Planning</span>
+                                <span class="text-sm text-gray-600" data-bind="skill.level">88%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-linkedin-blue h-3 rounded-full skill-bar" style="width: 88%"></div>
+                            </div>
+                            <div class="flex items-center mt-2 text-sm text-gray-600">
+                                <i class="fas fa-users mr-2"></i>
+                                <span data-bind="skill.endorsements">31 endorsements</span>
+                            </div>
+                        </div>
+
+                        <div class="skill-item">
+                            <div class="flex justify-between items-center mb-2">
+                                <span class="font-medium text-gray-800" data-bind="skill.name">Digital Marketing</span>
+                                <span class="text-sm text-gray-600" data-bind="skill.level">85%</span>
+                            </div>
+                            <div class="w-full bg-gray-200 rounded-full h-3">
+                                <div class="bg-linkedin-blue h-3 rounded-full skill-bar" style="width: 85%"></div>
+                            </div>
+                            <div class="flex items-center mt-2 text-sm text-gray-600">
+                                <i class="fas fa-users mr-2"></i>
+                                <span data-bind="skill.endorsements">15 endorsements</span>
+                            </div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+
+                <!-- Soft Skills & Tools -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-8 text-linkedin-dark">Core Competencies</h3>
+                    <div class="grid grid-cols-2 gap-4 mb-8">
+                        <!-- @MAP: softSkills.map(skill => ( -->
+                        <div class="bg-linkedin-light p-4 rounded-lg text-center hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-lightbulb text-linkedin-blue text-2xl mb-2"></i>
+                            <div class="font-medium text-linkedin-dark" data-bind="skill.name">Leadership</div>
+                        </div>
+                        <div class="bg-linkedin-light p-4 rounded-lg text-center hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-comments text-linkedin-blue text-2xl mb-2"></i>
+                            <div class="font-medium text-linkedin-dark" data-bind="skill.name">Communication</div>
+                        </div>
+                        <div class="bg-linkedin-light p-4 rounded-lg text-center hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-puzzle-piece text-linkedin-blue text-2xl mb-2"></i>
+                            <div class="font-medium text-linkedin-dark" data-bind="skill.name">Problem Solving</div>
+                        </div>
+                        <div class="bg-linkedin-light p-4 rounded-lg text-center hover:bg-blue-50 transition-colors">
+                            <i class="fas fa-handshake text-linkedin-blue text-2xl mb-2"></i>
+                            <div class="font-medium text-linkedin-dark" data-bind="skill.name">Negotiation</div>
+                        </div>
+                        <!-- @END_MAP )) -->
+                    </div>
+
+                    <h4 class="text-xl font-semibold mb-4 text-linkedin-dark">Tools & Technologies</h4>
+                    <div class="flex flex-wrap gap-3">
+                        <!-- @MAP: tools.map(tool => ( -->
+                        <span class="bg-white border-2 border-linkedin-light px-4 py-2 rounded-full text-sm font-medium text-linkedin-dark hover:border-linkedin-blue transition-colors" data-bind="tool.name">Microsoft Office</span>
+                        <span class="bg-white border-2 border-linkedin-light px-4 py-2 rounded-full text-sm font-medium text-linkedin-dark hover:border-linkedin-blue transition-colors" data-bind="tool.name">Google Analytics</span>
+                        <span class="bg-white border-2 border-linkedin-light px-4 py-2 rounded-full text-sm font-medium text-linkedin-dark hover:border-linkedin-blue transition-colors" data-bind="tool.name">Salesforce</span>
+                        <span class="bg-white border-2 border-linkedin-light px-4 py-2 rounded-full text-sm font-medium text-linkedin-dark hover:border-linkedin-blue transition-colors" data-bind="tool.name">Tableau</span>
+                        <span class="bg-white border-2 border-linkedin-light px-4 py-2 rounded-full text-sm font-medium text-linkedin-dark hover:border-linkedin-blue transition-colors" data-bind="tool.name">Adobe Creative Suite</span>
+                        <span class="bg-white border-2 border-linkedin-light px-4 py-2 rounded-full text-sm font-medium text-linkedin-dark hover:border-linkedin-blue transition-colors" data-bind="tool.name">HubSpot</span>
+                        <!-- @END_MAP )) -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Skills -->
+
+    <!-- @COMPONENT: Education [Coursera-style certifications and education] -->
+    <section id="education" class="py-20 bg-linkedin-light">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-linkedin-dark mb-4">Education & Certifications</h2>
+                <div class="w-24 h-1 bg-linkedin-blue mx-auto"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- Education -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-linkedin-dark">Education</h3>
+                    <!-- @MAP: education.map(edu => ( -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg mb-6 hover:shadow-xl transition-shadow">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-16 h-16 bg-linkedin-blue rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                                U
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg text-linkedin-dark mb-1" data-bind="education.degree">Master of Business Administration</h4>
+                                <p class="text-linkedin-blue font-semibold mb-2" data-bind="education.school">University Name</p>
+                                <p class="text-gray-600 text-sm mb-2" data-bind="education.duration">2015 - 2017</p>
+                                <p class="text-gray-700 text-sm" data-mock="true">Specialized in Strategic Management and Innovation</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-16 h-16 bg-success-green rounded-lg flex items-center justify-center text-white font-bold text-xl">
+                                C
+                            </div>
+                            <div class="flex-1">
+                                <h4 class="font-bold text-lg text-linkedin-dark mb-1" data-bind="education.degree">Bachelor of Science</h4>
+                                <p class="text-success-green font-semibold mb-2" data-bind="education.school">College Name</p>
+                                <p class="text-gray-600 text-sm mb-2" data-bind="education.duration">2011 - 2015</p>
+                                <p class="text-gray-700 text-sm" data-mock="true">Major in Business Administration, Magna Cum Laude</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+
+                <!-- Certifications -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-6 text-linkedin-dark">Professional Certifications</h3>
+                    <!-- @MAP: certifications.map(cert => ( -->
+                    <div class="bg-white p-6 rounded-xl shadow-lg mb-4 hover:shadow-xl transition-shadow">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-bold text-lg text-linkedin-dark" data-bind="certification.name">Project Management Professional (PMP)</h4>
+                            <span class="bg-linkedin-blue text-white px-3 py-1 rounded-full text-xs font-medium">Verified</span>
+                        </div>
+                        <p class="text-linkedin-blue font-semibold mb-2" data-bind="certification.issuer">Project Management Institute</p>
+                        <div class="flex items-center text-gray-600 text-sm">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span data-bind="certification.date">Issued: March 2023</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg mb-4 hover:shadow-xl transition-shadow">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-bold text-lg text-linkedin-dark" data-bind="certification.name">Google Analytics Certified</h4>
+                            <span class="bg-linkedin-blue text-white px-3 py-1 rounded-full text-xs font-medium">Verified</span>
+                        </div>
+                        <p class="text-linkedin-blue font-semibold mb-2" data-bind="certification.issuer">Google</p>
+                        <div class="flex items-center text-gray-600 text-sm">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span data-bind="certification.date">Issued: January 2023</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg mb-4 hover:shadow-xl transition-shadow">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-bold text-lg text-linkedin-dark" data-bind="certification.name">AWS Cloud Practitioner</h4>
+                            <span class="bg-linkedin-blue text-white px-3 py-1 rounded-full text-xs font-medium">Verified</span>
+                        </div>
+                        <p class="text-linkedin-blue font-semibold mb-2" data-bind="certification.issuer">Amazon Web Services</p>
+                        <div class="flex items-center text-gray-600 text-sm">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span data-bind="certification.date">Issued: November 2022</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-lg hover:shadow-xl transition-shadow">
+                        <div class="flex items-center justify-between mb-3">
+                            <h4 class="font-bold text-lg text-linkedin-dark" data-bind="certification.name">Digital Marketing Specialization</h4>
+                            <span class="bg-linkedin-blue text-white px-3 py-1 rounded-full text-xs font-medium">Verified</span>
+                        </div>
+                        <p class="text-linkedin-blue font-semibold mb-2" data-bind="certification.issuer">University of Illinois (Coursera)</p>
+                        <div class="flex items-center text-gray-600 text-sm">
+                            <i class="fas fa-calendar-alt mr-2"></i>
+                            <span data-bind="certification.date">Completed: August 2022</span>
+                        </div>
+                    </div>
+                    <!-- @END_MAP )) -->
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Education -->
+
+    <!-- @COMPONENT: Portfolio [project showcase section] -->
+    <section id="portfolio" class="py-20 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold text-linkedin-dark mb-4">Featured Projects</h2>
+                <div class="w-24 h-1 bg-linkedin-blue mx-auto"></div>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-8">
+                <!-- @MAP: projects.map(project => ( -->
+                <!-- Project 1 -->
+                <div class="bg-linkedin-light p-8 rounded-xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+                    <!-- Modern office workspace with team collaboration setup -->
+                    <img src="https://images.unsplash.com/photo-1560472354-b33ff0c44a43?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                         alt="Modern office workspace" 
+                         class="rounded-lg w-full h-48 object-cover mb-6" 
+                         data-mock-image="true" />
+                    <h3 class="text-xl font-bold text-linkedin-dark mb-3" data-bind="project.title">Strategic Digital Transformation Initiative</h3>
+                    <p class="text-gray-700 mb-4 leading-relaxed" data-mock="true">
+                        Led a comprehensive digital transformation project that modernized legacy systems and improved operational efficiency across multiple departments.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-linkedin-blue text-white px-3 py-1 rounded-full text-xs font-medium">Strategy</span>
+                        <span class="bg-linkedin-blue text-white px-3 py-1 rounded-full text-xs font-medium">Process Optimization</span>
+                        <span class="bg-linkedin-blue text-white px-3 py-1 rounded-full text-xs font-medium">Change Management</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-600">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span data-bind="project.date">2023</span>
+                        </div>
+                        <button class="text-linkedin-blue hover:text-blue-700 font-semibold text-sm">
+                            View Details <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="bg-linkedin-light p-8 rounded-xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+                    <!-- Professional business presentation scene -->
+                    <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                         alt="Professional business presentation" 
+                         class="rounded-lg w-full h-48 object-cover mb-6" 
+                         data-mock-image="true" />
+                    <h3 class="text-xl font-bold text-linkedin-dark mb-3" data-bind="project.title">Market Expansion Analysis</h3>
+                    <p class="text-gray-700 mb-4 leading-relaxed" data-mock="true">
+                        Conducted comprehensive market research and analysis that informed strategic decisions for entering new geographic markets.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-success-green text-white px-3 py-1 rounded-full text-xs font-medium">Market Research</span>
+                        <span class="bg-success-green text-white px-3 py-1 rounded-full text-xs font-medium">Data Analysis</span>
+                        <span class="bg-success-green text-white px-3 py-1 rounded-full text-xs font-medium">Strategic Planning</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-600">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span data-bind="project.date">2022</span>
+                        </div>
+                        <button class="text-linkedin-blue hover:text-blue-700 font-semibold text-sm">
+                            View Details <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 3 -->
+                <div class="bg-linkedin-light p-8 rounded-xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+                    <!-- Professional networking event scene -->
+                    <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                         alt="Professional networking event" 
+                         class="rounded-lg w-full h-48 object-cover mb-6" 
+                         data-mock-image="true" />
+                    <h3 class="text-xl font-bold text-linkedin-dark mb-3" data-bind="project.title">Customer Experience Enhancement Program</h3>
+                    <p class="text-gray-700 mb-4 leading-relaxed" data-mock="true">
+                        Designed and implemented a customer experience improvement program that increased satisfaction scores by 25% and reduced churn.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-medium">Customer Experience</span>
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-medium">Program Management</span>
+                        <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-medium">Performance Metrics</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-600">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span data-bind="project.date">2022</span>
+                        </div>
+                        <button class="text-linkedin-blue hover:text-blue-700 font-semibold text-sm">
+                            View Details <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="bg-linkedin-light p-8 rounded-xl shadow-lg hover:shadow-xl transition-all hover:-translate-y-1">
+                    <!-- Modern workplace with technology integration -->
+                    <img src="https://images.unsplash.com/photo-1551434678-e076c223a692?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400" 
+                         alt="Modern workplace technology" 
+                         class="rounded-lg w-full h-48 object-cover mb-6" 
+                         data-mock-image="true" />
+                    <h3 class="text-xl font-bold text-linkedin-dark mb-3" data-bind="project.title">Innovation Lab Initiative</h3>
+                    <p class="text-gray-700 mb-4 leading-relaxed" data-mock="true">
+                        Established and managed an innovation lab focused on emerging technologies and their applications in business processes.
+                    </p>
+                    <div class="flex flex-wrap gap-2 mb-4">
+                        <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-medium">Innovation</span>
+                        <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-medium">Technology</span>
+                        <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-medium">R&D</span>
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <div class="text-sm text-gray-600">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span data-bind="project.date">2021</span>
+                        </div>
+                        <button class="text-linkedin-blue hover:text-blue-700 font-semibold text-sm">
+                            View Details <i class="fas fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+                <!-- @END_MAP )) -->
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Portfolio -->
+
+    <!-- @COMPONENT: Contact [professional contact section] -->
+    <section id="contact" class="py-20 bg-linkedin-dark text-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-bold mb-4">Let's Connect</h2>
+                <div class="w-24 h-1 bg-linkedin-blue mx-auto mb-4"></div>
+                <p class="text-xl text-gray-300 max-w-2xl mx-auto" data-mock="true">
+                    Ready to collaborate on your next project or discuss opportunities? I'd love to hear from you.
+                </p>
+            </div>
+            
+            <div class="grid lg:grid-cols-2 gap-12">
+                <!-- Contact Information -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-8">Get In Touch</h3>
+                    <div class="space-y-6">
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-linkedin-blue rounded-lg flex items-center justify-center">
+                                <i class="fas fa-envelope text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Email</div>
+                                <div class="text-gray-300" data-bind="contact.email">your.email@example.com</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-linkedin-blue rounded-lg flex items-center justify-center">
+                                <i class="fas fa-phone text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Phone</div>
+                                <div class="text-gray-300" data-bind="contact.phone">+1 (555) 123-4567</div>
+                            </div>
+                        </div>
+                        <div class="flex items-center space-x-4">
+                            <div class="w-12 h-12 bg-linkedin-blue rounded-lg flex items-center justify-center">
+                                <i class="fas fa-map-marker-alt text-white text-xl"></i>
+                            </div>
+                            <div>
+                                <div class="font-semibold">Location</div>
+                                <div class="text-gray-300" data-bind="contact.location">City, State, Country</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-12">
+                        <h4 class="text-xl font-semibold mb-6">Follow Me</h4>
+                        <div class="flex space-x-4">
+                            <a href="#" class="w-12 h-12 bg-linkedin-blue hover:bg-blue-600 rounded-lg flex items-center justify-center transition-colors">
+                                <i class="fab fa-linkedin text-white text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-600 hover:bg-gray-500 rounded-lg flex items-center justify-center transition-colors">
+                                <i class="fab fa-twitter text-white text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-600 hover:bg-gray-500 rounded-lg flex items-center justify-center transition-colors">
+                                <i class="fab fa-github text-white text-xl"></i>
+                            </a>
+                            <a href="#" class="w-12 h-12 bg-gray-600 hover:bg-gray-500 rounded-lg flex items-center justify-center transition-colors">
+                                <i class="fab fa-instagram text-white text-xl"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-8">Send a Message</h3>
+                    <form class="space-y-6" data-implementation="Should handle form submission with validation">
+                        <div class="grid sm:grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">First Name</label>
+                                <input type="text" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-linkedin-blue focus:border-linkedin-blue transition-colors text-white" placeholder="John">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Last Name</label>
+                                <input type="text" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-linkedin-blue focus:border-linkedin-blue transition-colors text-white" placeholder="Doe">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-linkedin-blue focus:border-linkedin-blue transition-colors text-white" placeholder="john@example.com">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Subject</label>
+                            <input type="text" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-linkedin-blue focus:border-linkedin-blue transition-colors text-white" placeholder="Let's discuss opportunities">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Message</label>
+                            <textarea rows="5" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:ring-2 focus:ring-linkedin-blue focus:border-linkedin-blue transition-colors text-white resize-none" placeholder="Tell me about your project or opportunity..."></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-linkedin-blue hover:bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg transition-colors flex items-center justify-center">
+                            <i class="fas fa-paper-plane mr-2"></i>
+                            Send Message
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- @END_COMPONENT: Contact -->
+
+    <!-- @COMPONENT: Footer [simple professional footer] -->
+    <footer class="bg-gray-900 text-white py-8">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="font-bold text-xl text-linkedin-blue mb-2">Your Name</div>
+                    <div class="text-gray-400 text-sm">Professional Excellence in Action</div>
+                </div>
+                <div class="flex items-center space-x-6">
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Privacy Policy</a>
+                    <a href="#" class="text-gray-400 hover:text-white transition-colors text-sm">Terms of Service</a>
+                    <div class="text-gray-400 text-sm">© 2024 All rights reserved</div>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- @END_COMPONENT: Footer -->
+
+    <script>
+        (function() {
+            // TODO: Implement smooth scrolling navigation
+            const navLinks = document.querySelectorAll('nav a[href^="#"]');
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+
+            // TODO: Implement skill bar animations on scroll
+            const observerOptions = {
+                threshold: 0.5,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const skillBars = entry.target.querySelectorAll('.skill-bar');
+                        skillBars.forEach(bar => {
+                            bar.style.width = bar.style.width;
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            const skillsSection = document.querySelector('#skills');
+            if (skillsSection) {
+                observer.observe(skillsSection);
+            }
+
+            // TODO: Implement navbar background change on scroll
+            const navbar = document.querySelector('nav');
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('bg-white', 'shadow-lg');
+                } else {
+                    navbar.classList.remove('bg-white', 'shadow-lg');
+                }
+            });
+
+            // TODO: Implement form validation and submission
+            const contactForm = document.querySelector('form');
+            if (contactForm) {
+                contactForm.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // Form validation logic would go here
+                    alert('Thank you for your message! I will get back to you soon.');
+                });
+            }
+
+            // TODO: Implement resume download functionality
+            const downloadButton = document.querySelector('button[data-implementation*="resume download"]');
+            if (downloadButton) {
+                downloadButton.addEventListener('click', function() {
+                    // Resume download logic would go here
+                    alert('Resume download functionality would be implemented here');
+                });
+            }
+        })();
+    </script>
+</body>
+</html>
